@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.content.res.Resources
+import android.os.Build
 import android.os.IBinder
 import dev.omalauncher.linux.LinuxState
 import kotlinx.coroutines.CoroutineScope
