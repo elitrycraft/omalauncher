@@ -91,8 +91,7 @@ class FolderWatches(
             folder: File,
             onEvent: (Int, String?) -> Unit,
         ): AutoCloseable {
-            val observer =
-                object : FileObserver(folder, CHANGES) {
+            val observer = object : FileObserver(folder.path, CHANGES) {
                     override fun onEvent(
                         event: Int,
                         path: String?,
