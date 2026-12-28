@@ -62,7 +62,8 @@ jobs:
           ./gradlew :app:assembleFossDebug
 
       - name: Upload APK
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: omalauncher-android9-debug.apk
+          name: omalauncher-android9-debug
           path: app/build/outputs/apk/foss/debug/app-foss-debug.apk
