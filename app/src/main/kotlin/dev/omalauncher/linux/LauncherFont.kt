@@ -4,6 +4,7 @@ import android.content.res.Resources
 import android.graphics.Typeface
 import android.graphics.fonts.Font
 import android.graphics.fonts.FontStyle
+import android.os.Build
 import android.util.Log
 import androidx.annotation.MainThread
 import androidx.compose.ui.text.font.FontFamily
@@ -102,6 +103,9 @@ class LauncherFont(
         faces: List<Face>,
         guestPaths: Boolean,
     ): FontFamily? {
+        // Android's custom font API (android.graphics.fonts.Font, FontFamily.Builder, CustomFallbackBuilder) is only
+        // available from Android 10 (API 29); on Android 9 the launcher falls back to the system font.
+        if (Build.VERSION.SDK_INT < 29) return null
         val fonts =
             faces.mapNotNull { face ->
                 // Paths fontconfig in the guest gave, so read as the guest sees them.
