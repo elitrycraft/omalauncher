@@ -35,7 +35,14 @@ class LinuxService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.linux_notification_channel), NotificationManager.IMPORTANCE_LOW))
         val state = (application as App).runtime.bootstrap.state
-        startForeground(1, notification(state.value), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        if (Build.VERSION.SDK_INT >= 31) {
+            startForeground(1, notification(state.value), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else if (Build.VERSION.SDK_INT >= 29) {
+            startForeground(1, notification(state.value), 0)
+        } else {
+            @Suppress("DEPRECATION")
+            startForeground(1, notification(state.value))
+        }
         pending = (pending - 1).coerceAtLeast(0)
         if (!wanted) {
             if (pending == 0) stopSelf()
