@@ -101,8 +101,8 @@ fun SettingsScreen(
     var localNetworkMissing by remember { mutableStateOf(LocalNetwork.missing(context)) }
     // Once Android won't show its dialog any more, the switch is in the app's own settings.
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION) { localNetworkMissing = !it }
-    val roles = remember { context.getSystemService(RoleManager::class.java) }
-    val homeRoleMissing = { roles.isRoleAvailable(RoleManager.ROLE_HOME) && !roles.isRoleHeld(RoleManager.ROLE_HOME) }
+    val roles = remember { if (Build.VERSION.SDK_INT >= 29) context.getSystemService(RoleManager::class.java) else null }
+    val homeRoleMissing = { roles?.isRoleAvailable(RoleManager.ROLE_HOME) == true && roles.isRoleHeld(RoleManager.ROLE_HOME) }
     var notHome by remember { mutableStateOf(homeRoleMissing()) }
     LifecycleResumeEffect(Unit) {
         notHome = homeRoleMissing()

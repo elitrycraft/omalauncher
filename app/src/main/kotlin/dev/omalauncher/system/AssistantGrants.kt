@@ -51,7 +51,10 @@ class AssistantGrants(
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             return AssistantGrants(
                 held = context::hasPermission,
-                isAssistant = { context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_ASSISTANT) },
+                isAssistant = {
+                    if (Build.VERSION.SDK_INT < 29) false
+                    else context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_ASSISTANT)
+                },
                 agreed =
                     object : Agreed {
                         override fun contains(permission: String) = prefs.getBoolean(permission, false)

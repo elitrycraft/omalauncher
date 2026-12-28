@@ -113,7 +113,10 @@ class AssistActivity : InstantActivity() {
             return true
         }
 
-        fun chosen(context: Context) = context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_ASSISTANT)
+        fun chosen(context: Context): Boolean {
+            if (Build.VERSION.SDK_INT < 29) return false
+            return context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_ASSISTANT)
+        }
 
         fun choose(context: Context) {
             val pages = listOf(Settings.ACTION_VOICE_INPUT_SETTINGS, Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS, Settings.ACTION_SETTINGS)

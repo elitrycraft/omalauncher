@@ -5,6 +5,7 @@ import android.app.ActivityManager
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -86,6 +87,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestHomeRole() {
+        // RoleManager is only available from Android 10 (API 29).
+        if (Build.VERSION.SDK_INT < 29) return
         val roles = getSystemService(RoleManager::class.java)
         if (!roles.isRoleAvailable(RoleManager.ROLE_HOME) || roles.isRoleHeld(RoleManager.ROLE_HOME)) return
         val prefs = LauncherData.prefs(this)
